@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>DMart Product Search</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f2f2f2;
+            padding: 40px;
+        }
+        
+        .container {
+            background: white;
+            padding: 25px;
+            max-width: 600px;
+            margin: auto;
+            border-radius: 8px;
+            box-shadow: 0 0 10px #ccc;
+        }
+        
+        input,
+        button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+        }
+        
+        button {
+            background: #222;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .results {
+            margin-top: 20px;
+            max-height: 350px;
+            overflow-y: auto;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>DMart Product Finder</h2>
+
+        <input type="text" id="searchInput" placeholder="Enter id, product name, or stall" />
+
+        <button onclick="searchProduct()">Search</button>
+
+        <div class="results" id="results"></div>
+    </div>
+
+    <script>
+        function searchProduct() {
+            const q = document.getElementById("searchInput").value;
+            const resultsDiv = document.getElementById("results");
+
+            fetch(`/search?q=${q}`)
+                .then(res => res.json())
+                .then(data => {
+                    if (data.error) {
+                        resultsDiv.innerHTML = data.error;
+                    } else {
+                        let output = "";
+                        data.forEach(item => {
+                            output += `
+              ID: ${item.id}<br>
+              Product: ${item.name}<br>
+              Stall: ${item.stall}<br><br>
+            `;
+                        });
+                        resultsDiv.innerHTML = output;
+                    }
+                });
+        }
+    </script>
+
+</body>
+
+</html>
